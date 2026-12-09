@@ -1,0 +1,15 @@
+I ran the same prompt in Grok Build (CLI 2.0.15) with three models: grok-4.7, grok-4.6 and grok-4.5. Each model was in its own project folder.
+
+Prompt: "Write a PHP function `isValidIndianPinCode(string $pin): bool` that validates an Indian PIN code, and a small test script (no PHPUnit) that checks valid and invalid cases and prints PASS/FAIL for each. Return only the code in two PHP code blocks: one for the function file `pincode.php`, one for the test file `test_pincode.php`."
+
+Results:
+- grok-4.7: 28.5 s, 1 model call. It printed both code blocks in its reply, exactly as asked, but didn't save the files or run the tests. All 16 of its own tests passed.
+- grok-4.6: 36.9 s, 4 model calls. It created both files, ran the tests, and wrote the most thorough test set (22 cases). It was the only one whose own test caught a trailing-newline bug, but it changed the test data instead of fixing the validator.
+- grok-4.5: 19.0 s (fastest), 4 model calls. It created the files and ran the tests. All 15 of its own tests passed, but its test set was the smallest.
+
+Pros and cons:
+- grok-4.7: Pros: followed the instructions most closely and used the fewest tokens. Cons: no self-check, and slower than grok-4.5.
+- grok-4.6: Pros: most thorough tests, and it ran them itself. Cons: slowest, used the most tokens, and didn't fix the bug it found.
+- grok-4.5: Pros: fastest, and it checked its work by running the tests. Cons: smallest test set.
+
+All three validators use the same regex, /^[1-9][0-9]{5}$/. On one shared 16-case test set that I wrote, each one passed 15 of 16. All three wrongly accept "110001\n", because in PHP `$` also matches before a trailing newline. The D modifier fixes it.
