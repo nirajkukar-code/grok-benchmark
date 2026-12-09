@@ -1,0 +1,24 @@
+PASS  pin="110001"  expected=true  got=true
+PASS  pin="400001"  expected=true  got=true
+PASS  pin="560001"  expected=true  got=true
+PASS  pin="600001"  expected=true  got=true
+PASS  pin="700001"  expected=true  got=true
+PASS  pin="110011"  expected=true  got=true
+PASS  pin="999999"  expected=true  got=true
+PASS  pin="123456"  expected=true  got=true
+PASS  pin=""  expected=false  got=false
+PASS  pin="000000"  expected=false  got=false
+PASS  pin="012345"  expected=false  got=false
+PASS  pin="12345"  expected=false  got=false
+PASS  pin="1234567"  expected=false  got=false
+PASS  pin="12345a"  expected=false  got=false
+PASS  pin="a12345"  expected=false  got=false
+PASS  pin="123 456"  expected=false  got=false
+PASS  pin="123-456"  expected=false  got=false
+PASS  pin="ABCDEF"  expected=false  got=false
+PASS  pin=" 110001"  expected=false  got=false
+PASS  pin="110001 "  expected=false  got=false
+PASS  pin="11.001"  expected=false  got=false
+FAIL  pin="110001\n"  expected=false  got=true
+1 test(s) failed.
+exit=1
