@@ -1,0 +1,18 @@
+PASS | pin=110001 expected=true actual=true
+PASS | pin=400001 expected=true actual=true
+PASS | pin=560001 expected=true actual=true
+PASS | pin=700001 expected=true actual=true
+PASS | pin=600001 expected=true actual=true
+PASS | pin=123456 expected=true actual=true
+PASS | pin=000000 expected=false actual=false
+PASS | pin=012345 expected=false actual=false
+PASS | pin=12345 expected=false actual=false
+PASS | pin=1234567 expected=false actual=false
+PASS | pin=12345a expected=false actual=false
+PASS | pin=12 456 expected=false actual=false
+PASS | pin=(empty) expected=false actual=false
+PASS | pin=abcdef expected=false actual=false
+PASS | pin=1 expected=false actual=false
+
+All tests passed.
+exit=0
