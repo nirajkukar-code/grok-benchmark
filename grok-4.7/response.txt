@@ -1,0 +1,45 @@
+```php
+<?php
+
+/**
+ * Return true when $pin is a valid Indian PIN code.
+ *
+ * A PIN is exactly six digits and the first digit is 1–9.
+ */
+function isValidIndianPinCode(string $pin): bool
+{
+    return preg_match('/^[1-9][0-9]{5}$/', $pin) === 1;
+}
+```
+
+```php
+<?php
+
+require_once __DIR__ . '/pincode.php';
+
+$cases = [
+    ['110001', true],
+    ['400001', true],
+    ['560001', true],
+    ['700001', true],
+    ['600001', true],
+    ['100000', true],
+    ['999999', true],
+    ['000000', false],
+    ['012345', false],
+    ['12345', false],
+    ['1234567', false],
+    ['', false],
+    ['abcdef', false],
+    ['11000A', false],
+    ['110 001', false],
+    ['11-0001', false],
+];
+
+foreach ($cases as [$pin, $expected]) {
+    $actual = isValidIndianPinCode($pin);
+    $status = $actual === $expected ? 'PASS' : 'FAIL';
+    $label = $pin === '' ? '(empty)' : $pin;
+    echo $status . '  ' . $label . PHP_EOL;
+}
+```
